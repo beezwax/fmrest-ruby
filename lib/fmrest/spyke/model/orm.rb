@@ -169,7 +169,14 @@ module FmRest
         # @option options [String] :script the name of a FileMaker script to execute
         #   upon deletion
         #
+        # @raise [ArgumentError] if the record hasn't been saved (i.e. has no
+        #   record ID)
+        #
         def destroy(options = {})
+          # Without a record ID the request would go to the layout's records
+          # collection URL instead of a specific record
+          raise ArgumentError, "Record needs to be saved before it can be destroyed" unless persisted?
+
           # For whatever reason the Data API wants the script params as query
           # string params for DELETE requests, making this more complicated
           # than it should be
