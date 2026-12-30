@@ -1,5 +1,6 @@
 # frozen_string_literal: true
 
+require "json"
 require "fmrest/spyke/relation"
 require "fmrest/spyke/validation_error"
 
@@ -89,13 +90,17 @@ module FmRest
             where_options["#{prefix}offset"] = scope.offset_value if scope.offset_value
 
             if scope.sort_params.present?
+              # JSON.generate + as_json instead of #to_json: ActiveSupport < 8.1's
+              # #to_json passes `quirks_mode`, which json >= 3.0 rejects
               where_options["#{prefix}sort"] =
-                prefixed ? scope.sort_params.to_json : scope.sort_params
+                prefixed ? JSON.generate(scope.sort_params.as_json) : scope.sort_params
             end
 
             unless scope.included_portals.nil?
+              # JSON.generate + as_json instead of #to_json: ActiveSupport < 8.1's
+              # #to_json passes `quirks_mode`, which json >= 3.0 rejects
               where_options["portal"] =
-                prefixed ? scope.included_portals.to_json : scope.included_portals
+                prefixed ? JSON.generate(scope.included_portals.as_json) : scope.included_portals
             end
 
             if scope.portal_params.present?
