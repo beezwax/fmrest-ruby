@@ -115,6 +115,14 @@ RSpec.describe FmRest::Spyke::Model::RecordID do
   end
 
   describe ".destroy" do
-    xit "destroys the record with the given record id"
+    before { stub_session_login }
+
+    it "destroys the record with the given record id" do
+      request = stub_request(:delete, fm_url(layout: "TestClass", id: 1)).to_return_fm
+
+      test_class.destroy(1)
+
+      expect(request).to have_been_requested
+    end
   end
 end
