@@ -183,7 +183,7 @@ RSpec.describe FmRest::Spyke::Model::Orm do
       end
 
       it "applies _sort URI param" do
-        request.with(query: { _sort: [{fieldName: "Name"}, {fieldName: "Rank", sortOrder: "descend"}].to_json })
+        request.with(query: { _sort: JSON.generate([{fieldName: "Name"}, {fieldName: "Rank", sortOrder: "descend"}]) })
         Pirate.sort(:name, :rank!).fetch
         expect(request).to have_been_requested
       end
@@ -196,7 +196,7 @@ RSpec.describe FmRest::Spyke::Model::Orm do
 
       it "applies portal URI param" do
         request = stub_request(:get, fm_url(layout: "Ships") + "/records")
-          .with(query: { portal: ["PiratesPortal", "Flags"].to_json })
+          .with(query: { portal: JSON.generate(["PiratesPortal", "Flags"]) })
           .to_return_fm
         Ship.portal(:crew, "Flags").fetch
         expect(request).to have_been_requested
@@ -212,7 +212,7 @@ RSpec.describe FmRest::Spyke::Model::Orm do
 
       it "applies portal limit URI param" do
         request = stub_request(:get, fm_url(layout: "Ships") + "/records")
-          .with(query: { portal: ["PiratesPortal", "Flags"].to_json, "_limit.PiratesPortal" => 10 })
+          .with(query: { portal: JSON.generate(["PiratesPortal", "Flags"]), "_limit.PiratesPortal" => 10 })
           .to_return_fm
         Ship.portal(:crew, "Flags").limit(crew: 10).fetch
         expect(request).to have_been_requested
@@ -220,7 +220,7 @@ RSpec.describe FmRest::Spyke::Model::Orm do
 
       it "applies portal offset URI param" do
         request = stub_request(:get, fm_url(layout: "Ships") + "/records")
-          .with(query: { portal: ["PiratesPortal"].to_json, "_offset.PiratesPortal" => 10 })
+          .with(query: { portal: JSON.generate(["PiratesPortal"]), "_offset.PiratesPortal" => 10 })
           .to_return_fm
         Ship.portal(:crew).offset(crew: 10).fetch
         expect(request).to have_been_requested
@@ -229,7 +229,7 @@ RSpec.describe FmRest::Spyke::Model::Orm do
       it "applies both portal offset and limit URI params" do
         request = stub_request(:get, fm_url(layout: "Ships") + "/records")
           .with(query: {
-            portal: ["PiratesPortal"].to_json,
+            portal: JSON.generate(["PiratesPortal"]),
             "_offset.PiratesPortal" => 10,
             "_limit.PiratesPortal" => 10
           })
@@ -242,7 +242,7 @@ RSpec.describe FmRest::Spyke::Model::Orm do
         request.with(query: {
           _limit:  42,
           _offset: 10,
-          _sort:   [{fieldName: "Name"}, {fieldName: "Rank", sortOrder: "descend"}].to_json,
+          _sort:   JSON.generate([{fieldName: "Name"}, {fieldName: "Rank", sortOrder: "descend"}]),
         })
         Pirate.limit(42).offset(10).sort(:name, :rank!).fetch
         expect(request).to have_been_requested

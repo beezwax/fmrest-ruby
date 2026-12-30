@@ -69,7 +69,7 @@ RSpec.describe FmRest::V1::Dates do
         allow_any_instance_of(Time).to receive(:respond_to?).with(:in_time_zone).and_return(false)
 
         orig_tz = ENV["TZ"]
-        ENV["TZ"] = "US/Pacific"
+        ENV["TZ"] = "America/Los_Angeles"
 
         begin
           # Pacific Daylight Saving Time (observed until Nov 1 2020, 2 AM, or 8 AM UTC)
