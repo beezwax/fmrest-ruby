@@ -124,5 +124,10 @@ RSpec.describe FmRest::Spyke::Model::RecordID do
 
       expect(request).to have_been_requested
     end
+
+    it "raises ArgumentError without sending a request when given no record id" do
+      expect { test_class.destroy(nil) }.to raise_error(ArgumentError, /needs to be saved/)
+      expect(a_request(:delete, /.*/)).to_not have_been_made
+    end
   end
 end

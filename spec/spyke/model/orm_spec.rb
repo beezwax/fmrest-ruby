@@ -411,6 +411,15 @@ RSpec.describe FmRest::Spyke::Model::Orm do
       end
     end
 
+    context "when the record hasn't been saved" do
+      let(:ship) { Ship.new name: "Mary Celeste" }
+
+      it "raises ArgumentError without sending a request" do
+        expect { ship.destroy }.to raise_error(ArgumentError, /needs to be saved/)
+        expect(a_request(:delete, /.*/)).to_not have_been_made
+      end
+    end
+
     context "when the record doesn't exist in FileMaker" do
       it "raises FmRest::APIError::RecordMissingError" do
         stub_request(:delete, fm_url(layout: "Ships", id: ship.record_id)).to_return_fm(101)
