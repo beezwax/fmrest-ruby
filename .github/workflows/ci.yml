@@ -35,18 +35,10 @@ jobs:
             activerecord: 6.1
           - ruby: '4.0'
             activerecord: '7.0'
-          # ActiveSupport < 8.1 passes `quirks_mode` to JSON.generate, which
-          # the json 3.x gem bundled with Ruby 4.1 no longer accepts
           - ruby: 4.1
             activerecord: 6.1
           - ruby: 4.1
             activerecord: '7.0'
-          - ruby: 4.1
-            activerecord: 7.1
-          - ruby: 4.1
-            activerecord: 7.2
-          - ruby: 4.1
-            activerecord: '8.0'
 
     runs-on: ubuntu-latest
 
