@@ -75,14 +75,6 @@ module FmRest
           "#<#{self.class}(layout: #{self.class.layout}) record_id: #{__record_id.inspect} #{inspect_attributes}>"
         end
 
-        # Spyke override -- Use `__record_id` instead of `id`
-        #
-        # @param id [Integer] The id of the record to destroy
-        #
-        def destroy(id = nil)
-          new(__record_id: id).destroy
-        end
-
         private
 
         # Spyke override (private)

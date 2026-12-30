@@ -401,6 +401,24 @@ RSpec.describe FmRest::Spyke::Model::Orm do
 
     before { stub_session_login }
 
+    context "when called with no options" do
+      it "sends a DELETE request for the record with no query string" do
+        request = stub_request(:delete, fm_url(layout: "Ships", id: ship.record_id)).to_return_fm
+
+        ship.destroy
+
+        expect(request).to have_been_requested
+      end
+    end
+
+    context "when the record doesn't exist in FileMaker" do
+      it "raises FmRest::APIError::RecordMissingError" do
+        stub_request(:delete, fm_url(layout: "Ships", id: ship.record_id)).to_return_fm(101)
+
+        expect { ship.destroy }.to raise_error(FmRest::APIError::RecordMissingError)
+      end
+    end
+
     context "when called with script options" do
       it "adds script options to the query string" do
         request =
