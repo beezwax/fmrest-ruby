@@ -1,5 +1,11 @@
 ## Changelog
 
+### 0.27.1
+
+* Compatibility with Ruby 4.1
+* Fix `ArgumentError: unknown keyword: quirks_mode` when sorting or
+  selecting portals with json >= 3.0 and ActiveSupport < 8.1
+
 ### 0.27.0
 
 * Compatibility with Ruby 4.0
